@@ -16,7 +16,7 @@
 | Task | Jiya / Sneha | Date Completed |
 | :--- | :--- | :--- |
 | **Extract Starter Code:** Extract `CSA_141_EscapeRoom_Starter.zip` into the `EscapeRoom` folder, verify it compiles/runs, and push initial files to GitHub | Sneha | 12/08/2026 |
-| **Create Shared GitHub Repo & README Backlog:** Set up shared repository with both collaborators and add this backlog to `README.md` | Jiya | — |
+| **Create Shared GitHub Repo & README Backlog:** Set up shared repository with both collaborators and add this backlog to `README.md` | Jiya | 12/08/26 |
 | **Analyze Starter Code & `GameGUI` Javadoc:** Answer PLTW guiding questions and review `GameGUI` methods (`endGame`, `getSteps`, `isTrap`, `movePlayer`, `pickupPrize`, `replay`, `springTrap`) | Sneha | — |
 
 ### Milestone 2: Planning & Design
