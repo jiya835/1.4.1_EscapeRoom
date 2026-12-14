@@ -63,12 +63,53 @@ public class EscapeRoom
   
     // set up game
     boolean play = true;
-    while (play)
-    {
-      /* TODO: get all the commands working */
+    while (play){
+        /* TODO: get all the commands working */
 	  /* Your code here */
-    
-      
+        while (play){
+            System.out.println("Enter a command (type help for commands):");
+            String command = in.nextLine();
+
+            if (command.equals("help") || command.equals("?")) {
+                System.out.println("commands:");
+                System.out.println("r or right is to move right");
+                System.out.println("l or left is to move left");
+                System.out.println("u or up is to move up");
+                System.out.println("d or down is to move down");
+                System.out.println("q or quit is to end game");
+                System.out.println("replay is to replay game");
+            }
+            else if (command.equals("r") || command.equals("right")) {
+                px += m;
+                score++;
+                game.movePlayer(px, py);
+            }
+            else if (command.equals("l") || command.equals("left")) {
+                px -= m;
+                score++;
+                game.movePlayer(px, py);
+            }
+            else if (command.equals("u") || command.equals("up")) {
+                py -= m;
+                score++;
+                game.movePlayer(px, py);
+            }
+            else if (command.equals("d") || command.equals("down")) {
+                py += m;
+                score++;
+                game.movePlayer(px, py);
+            }
+            else if (command.equals("q") || command.equals("quit")) {
+                play = false;
+            }
+            else if (command.equals("replay")) {
+                System.out.println("Steps taken: " + game.getSteps());
+            }
+            else {
+                System.out.println("Invalid command! Penalty: -1 point.");
+                score--;
+            }
+        }  
     }
 
   
@@ -79,5 +120,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        
