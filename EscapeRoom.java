@@ -79,25 +79,22 @@ public class EscapeRoom
                 System.out.println("q or quit is to end game");
                 System.out.println("replay is to replay game");
             }
+            
             else if (command.equals("r") || command.equals("right")) {
                 px += m;
-                score++;
-                game.movePlayer(px, py);
+                game.movePlayer(m, 0);
             }
             else if (command.equals("l") || command.equals("left")) {
                 px -= m;
-                score++;
-                game.movePlayer(px, py);
+                game.movePlayer(-m, 0);
             }
             else if (command.equals("u") || command.equals("up")) {
                 py -= m;
-                score++;
-                game.movePlayer(px, py);
+                game.movePlayer(0, -m);
             }
             else if (command.equals("d") || command.equals("down")) {
                 py += m;
-                score++;
-                game.movePlayer(px, py);
+                game.movePlayer(0, m);
             }
             else if (command.equals("q") || command.equals("quit")) {
                 play = false;
