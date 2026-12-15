@@ -55,11 +55,12 @@ public class EscapeRoom
     int py = 0; 
     
     int score = 0;
+    boolean trapChecked = false;
 
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
+    "pickup", "p", "quit", "q", "replay", "help", "?", "checktrap", "springtrap"};
   
     // set up game
     boolean play = true;
@@ -80,6 +81,7 @@ public class EscapeRoom
                 System.out.println("replay is to replay game");
             }
             
+            // basic movements
             else if (command.equals("r") || command.equals("right")) {
                 px += m;
                 game.movePlayer(m, 0);
@@ -96,6 +98,52 @@ public class EscapeRoom
                 py += m;
                 game.movePlayer(0, m);
             }
+            
+            // jump movements
+            else if (command.equals("jump") || command.equals("jr")) {
+              px += (2*m);
+              game.movePlayer((2*m), 0);
+            }
+            else if (command.equals("jumpleft") || command.equals("jl")) {
+              px -= (2*m);
+              game.movePlayer((-2*m), 0);
+            }
+            else if (command.equals("jumpup") || command.equals("ju")) {
+              px += (2*m);
+              game.movePlayer(0, (-2*m));
+            }
+            else if (command.equals("jumpdown") || command.equals("jd")) {
+              px += (2*m);
+              game.movePlayer(0, (2*m));
+            }
+            
+            // traps check if trap first then spring
+            else if (command.equals("checktrap")) {
+              trapChecked = true;
+              if (game.isTrap(px, py)) {
+                System.out.println("There is a trap here.");
+              }
+              else {
+                System.out.println("There is no trap here.");
+              }
+            }
+            else if (command.equals("springtrap")) {
+              if (!trapChecked) {
+                System.out.println("Check for a trap first.");
+              }
+              else {
+                game.springTrap(px, py);
+                trapChecked = false;
+              }
+            }
+
+
+            // prizes
+            else if (command.equals("pickup") || command.equals("p")){
+              game.pickupPrize();
+              score += 10;
+            }
+
             else if (command.equals("q") || command.equals("quit")) {
                 play = false;
             }
