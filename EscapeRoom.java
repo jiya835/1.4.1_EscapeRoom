@@ -6,7 +6,6 @@
 * Copyright(c) 2019 PLTW to present. All rights reserved
 */
 import java.util.Scanner;
-
 /**
  * Create an escape room game where the player must navigate
  * to the other side of the screen in the fewest steps, while
@@ -14,7 +13,6 @@ import java.util.Scanner;
  */
 public class EscapeRoom
 {
-
       // describe the game with brief welcome message
       // determine the size (length and width) a player must move to stay within the grid markings
       // Allow game commands:
@@ -37,7 +35,6 @@ public class EscapeRoom
         play = false;
       }
       */
-
   public static void main(String[] args) 
   {      
     // welcome message
@@ -84,37 +81,45 @@ public class EscapeRoom
             // basic movements
             else if (command.equals("r") || command.equals("right")) {
                 px += m;
-                game.movePlayer(m, 0);
+                score += game.movePlayer(m, 0); 
+                trapChecked = false;
             }
             else if (command.equals("l") || command.equals("left")) {
                 px -= m;
-                game.movePlayer(-m, 0);
+                score += game.movePlayer(-m, 0); 
+                trapChecked = false;
             }
             else if (command.equals("u") || command.equals("up")) {
                 py -= m;
-                game.movePlayer(0, -m);
+                score += game.movePlayer(0, -m);
+                trapChecked = false;
             }
             else if (command.equals("d") || command.equals("down")) {
                 py += m;
-                game.movePlayer(0, m);
+                score += game.movePlayer(0, m);
+                trapChecked = false;
             }
             
             // jump movements
             else if (command.equals("jump") || command.equals("jr")) {
               px += (2*m);
-              game.movePlayer((2*m), 0);
+              score += game.movePlayer((2*m), 0); 
+              trapChecked = false;
             }
             else if (command.equals("jumpleft") || command.equals("jl")) {
               px -= (2*m);
-              game.movePlayer((-2*m), 0);
+              score += game.movePlayer((-2*m), 0); 
+              trapChecked = false;
             }
             else if (command.equals("jumpup") || command.equals("ju")) {
               px += (2*m);
-              game.movePlayer(0, (-2*m));
+              score += game.movePlayer(0, (-2*m)); 
+              trapChecked = false;
             }
             else if (command.equals("jumpdown") || command.equals("jd")) {
               px += (2*m);
-              game.movePlayer(0, (2*m));
+              score += game.movePlayer(0, (2*m));
+              trapChecked = false;
             }
             
             // traps check if trap first then spring
@@ -132,16 +137,13 @@ public class EscapeRoom
                 System.out.println("Check for a trap first.");
               }
               else {
-                game.springTrap(px, py);
+                score += game.springTrap(px, py);
                 trapChecked = false;
               }
             }
-
-
             // prizes
             else if (command.equals("pickup") || command.equals("p")){
-              game.pickupPrize();
-              score += 10;
+              score += game.pickupPrize();
             }
 
             else if (command.equals("q") || command.equals("quit")) {
@@ -149,6 +151,10 @@ public class EscapeRoom
             }
             else if (command.equals("replay")) {
                 System.out.println("Steps taken: " + game.getSteps());
+                score += game.replay(); 
+                px = 0; 
+                py = 0;
+                score = 0;
             }
             else {
                 System.out.println("Invalid command! Penalty: -1 point.");
@@ -156,9 +162,6 @@ public class EscapeRoom
             }
         }  
     }
-
-  
-
     score += game.endGame();
 
     System.out.println("score=" + score);
