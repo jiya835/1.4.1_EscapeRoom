@@ -26,6 +26,8 @@ public class EscapeRoom
       // Note that you must adjust the score with any method that returns a score
       // Optional: create a custom image for your player use the file player.png on disk
     
+//debug replay, check score works
+
       /**** provided code:
       // set up the game
       boolean play = true;
@@ -66,101 +68,125 @@ public class EscapeRoom
 	  /* Your code here */
         while (play){
             System.out.println("Enter a command (type help for commands):");
-            String command = in.nextLine();
-
-            if (command.equals("help") || command.equals("?")) {
-                System.out.println("commands:");
-                System.out.println("r or right is to move right");
-                System.out.println("l or left is to move left");
-                System.out.println("u or up is to move up");
-                System.out.println("d or down is to move down");
-                System.out.println("q or quit is to end game");
-                System.out.println("replay is to replay game");
+            String command = UserInput.getLine();
+            int points = 0;
             }
-            
+
             // basic movements
             else if (command.equals("r") || command.equals("right")) {
-                px += m;
-                score += game.movePlayer(m, 0); 
+                points = game.movePlayer(m, 0);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
                 trapChecked = false;
             }
             else if (command.equals("l") || command.equals("left")) {
-                px -= m;
-                score += game.movePlayer(-m, 0); 
+                points = game.movePlayer(-m, 0);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
                 trapChecked = false;
             }
             else if (command.equals("u") || command.equals("up")) {
-                py -= m;
-                score += game.movePlayer(0, -m);
+                points = game.movePlayer(0, -m);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
                 trapChecked = false;
             }
             else if (command.equals("d") || command.equals("down")) {
-                py += m;
-                score += game.movePlayer(0, m);
+                points = game.movePlayer(0, m);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
                 trapChecked = false;
-            }
-            
-            // jump movements
-            else if (command.equals("jump") || command.equals("jr")) {
-              px += (2*m);
-              score += game.movePlayer((2*m), 0); 
-              trapChecked = false;
-            }
-            else if (command.equals("jumpleft") || command.equals("jl")) {
-              px -= (2*m);
-              score += game.movePlayer((-2*m), 0); 
-              trapChecked = false;
-            }
-            else if (command.equals("jumpup") || command.equals("ju")) {
-              px += (2*m);
-              score += game.movePlayer(0, (-2*m)); 
-              trapChecked = false;
-            }
-            else if (command.equals("jumpdown") || command.equals("jd")) {
-              px += (2*m);
-              score += game.movePlayer(0, (2*m));
-              trapChecked = false;
-            }
-            
-            // traps check if trap first then spring
-            else if (command.equals("checktrap")) {
-              trapChecked = true;
-              if (game.isTrap(px, py)) {
-                System.out.println("There is a trap here.");
-              }
-              else {
-                System.out.println("There is no trap here.");
-              }
-            }
-            else if (command.equals("springtrap")) {
-              if (!trapChecked) {
-                System.out.println("Check for a trap first.");
-              }
-              else {
-                score += game.springTrap(px, py);
-                trapChecked = false;
-              }
-            }
-            // prizes
-            else if (command.equals("pickup") || command.equals("p")){
-              score += game.pickupPrize();
             }
 
+            // jump movements
+            else if (command.equals("jump") || command.equals("jr")) {
+                points = game.movePlayer(2*m, 0);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
+                trapChecked = false;
+            }
+            else if (command.equals("jumpleft") || command.equals("jl")) {
+                points = game.movePlayer(-2*m, 0);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
+                trapChecked = false;
+            }
+            else if (command.equals("jumpup") || command.equals("ju")) {
+                points = game.movePlayer(0, -2*m);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
+                trapChecked = false;
+            }
+            else if (command.equals("jumpdown") || command.equals("jd")) {
+                points = game.movePlayer(0, 2*m);
+                score += points;
+                if (points == 0) {
+                    score++;
+                }
+                trapChecked = false;
+            }
+
+            // trap checks if a trap first then spring
+            else if (command.equals("checktrap")) {
+                trapChecked = true;
+                if (game.isTrap(0, 0)) {
+                    System.out.println("There is a trap here.");
+                }
+                else {
+                    System.out.println("There is no trap here.");
+                }
+            }
+    
+            else if (command.equals("springtrap")) {
+                if (!trapChecked) {
+                    System.out.println("Check for a trap first.");
+                }
+                else {
+                    score += game.springTrap(0, 0);
+                    trapChecked = false;
+                }
+            }
+
+            // prizes
+            else if (command.equals("pickup") || command.equals("p")) {
+                score += game.pickupPrize();
+            }
+
+          
             else if (command.equals("q") || command.equals("quit")) {
                 play = false;
             }
+
+
             else if (command.equals("replay")) {
-                System.out.println("Steps taken: " + game.getSteps());
-                score += game.replay(); 
-                px = 0; 
-                py = 0;
-                score = 0;
-            }
+              System.out.println("Steps taken: " + game.getSteps());
+              score += game.replay(); 
+              px = 0; 
+              py = 0;
+              score = 0;
+
+
             else {
                 System.out.println("Invalid command! Penalty: -1 point.");
                 score--;
             }
-        }  
+
+            System.out.println("Current score: " + score);
+        }
     }
     score += game.endGame();
 
