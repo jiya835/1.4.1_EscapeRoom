@@ -174,4 +174,48 @@ public class EscapeRoom
 
                }
            }
-           // sp
+           // spring a trap, must check first
+           else if (command.equals("springtrap")) {
+               if (!trapChecked) {
+                   System.out.println("Check for a trap first.");
+               }
+               else {
+                   score += game.springTrap(0, 0);
+                   trapChecked = false;
+               }
+           }
+
+           // prizes
+           else if (command.equals("pickup") || command.equals("p")) {
+               score += game.pickupPrize();
+           }
+
+           // quit ends the loop
+           else if (command.equals("q") || command.equals("quit")) {
+               play = false;
+           }
+
+           // replay shows score and steps, then resets
+           else if (command.equals("replay")) {
+               System.out.println("steps=" + game.getSteps());
+               score += game.replay();
+               System.out.println("score=" + score);
+               score = 0;
+               trapChecked = false;
+           }
+
+           // invalid command
+           else {
+               System.out.println("Invalid command! Penalty: -1 point.");
+               score--;
+           }
+
+           System.out.println("Current score: " + score);
+       }
+   }
+   score += game.endGame();
+
+   System.out.println("score=" + score);
+   System.out.println("steps=" + game.getSteps());
+ }
+}
