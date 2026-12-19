@@ -43,19 +43,11 @@
 ### Milestone 5: Replay, End-Game & Optional Polish
 | Task | Jiya / Sneha | Date Completed |
 | :--- | :--- | :--- |
-| **Replay Command (`replay`):** Display current score and step count (`getSteps()`) before calling `replay()` to reset the same board | Jiya | — |
-| **Quit (`q`) & Far-Right-Wall End Condition:** Increase score and end game at far right wall; apply penalty if quitting early; update `score += game.endGame()` | Jiya | — |
-| *(Optional)* **Custom Player Sprite (`player.png`):** Create and add custom `player.png` on disk | Sneha | — |
+| **Replay Command (`replay`):** Display current score and step count (`getSteps()`) before calling `replay()` to reset the same board | Jiya | 12/16 |
+| **Quit (`q`) & Far-Right-Wall End Condition:** Increase score and end game at far right wall; apply penalty if quitting early; update `score += game.endGame()` | Jiya | 12/16 |
 
-### Milestone 6: Code Quality, Testing & Documentation
+### Milestone 6: Showcase & Canvas Submission
 | Task | Jiya / Sneha | Date Completed |
 | :--- | :--- | :--- |
-| **Java Standards Audit & Regression Testing:** Verify `.equals()`, `if/else if/else`, compound Boolean, `++`, static & non-static `GameGUI` calls, zero runtime errors, and full testing | Jiya | — |
-| **Code Comments & Output Screenshots:** Add comments explaining purpose, flowchart logic, and requirements; capture GUI and console screenshots | Sneha | — |
-| **PLTW Evaluation & Conclusion Questions:** Record actual vs. estimated milestone times, note challenges/fixes, complete gallery walk, and answer Conclusion Questions 1–2 | Jiya | — |
-
-### Milestone 7: Showcase & Canvas Submission
-| Task | Jiya / Sneha | Date Completed |
-| :--- | :--- | :--- |
-| **Live Presentation OR Walkthrough Video:** Demo game, walk through backlog, and explain their own Java code segments (with both voices if video) | Sneha & Jiya | — |
-| **Canvas Submission Checklist:** Submit Git repo URL (with individual commits), backlog link/screenshot, commented `EscapeRoom.java` + screenshots, and presentation/video | Sneha & Jiya | — |
+| **Live Presentation OR Walkthrough Video:** Demo game, walk through backlog, and explain their own Java code segments (with both voices if video) | Sneha & Jiya | 12/17|
+| **Canvas Submission Checklist:** Submit Git repo URL (with individual commits), backlog link/screenshot, commented `EscapeRoom.java` + screenshots, and presentation/video | Sneha & Jiya | 12/17 |
