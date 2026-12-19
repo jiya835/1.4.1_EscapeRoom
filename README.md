@@ -4,6 +4,8 @@
 **Team Members:** Jiya & Sneha  
 **Development Model:** Pair Programming (Driver & Navigator)
 
+**Link to video:** https://docs.google.com/videos/d/1YNM2D4SpcW_JHNrASOmGgtdj66kc3dzjgfvBnlcjaUU/play 
+
 ## Project Backlog
 # Escape Room Project (PLTW CSA 1.4.1)
 
