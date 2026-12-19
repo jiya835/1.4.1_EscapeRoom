@@ -65,16 +65,13 @@ public class EscapeRoom
     // set up game
    boolean play = true;
    while (play){
-       /* TODO: get all the commands working */
+   /* TODO: get all the commands working */
    /* Your code here */
        while (play){
-
            System.out.println("Enter a command (type help for commands):");
-
            String command = UserInput.getLine();
-
            int points = 0;
-           // help menu, does not change score
+           // help menu
            if (command.equals("help") || command.equals("?")) {
                System.out.println("commands:");
                System.out.println("r or right is to move right");
@@ -93,7 +90,7 @@ public class EscapeRoom
                System.out.println("help or ? is to show commands");
            }
 
-           // basic movements, 1 point if nothing is in the way
+           // basic movements 1 point if nothing is in the way
            else if (command.equals("r") || command.equals("right")) {
                points = game.movePlayer(m, 0);
                score += points;
@@ -126,7 +123,6 @@ public class EscapeRoom
                }
                trapChecked = false;
            }
-
            // jump movements
            else if (command.equals("jump") || command.equals("jr")) {
                points = game.movePlayer(2*m, 0);
@@ -135,7 +131,6 @@ public class EscapeRoom
                    score++;
                }
                trapChecked = false;
-
            }
            else if (command.equals("jumpleft") || command.equals("jl")) {
                points = game.movePlayer(-2*m, 0);
@@ -162,7 +157,7 @@ public class EscapeRoom
                trapChecked = false;
            }
 
-           // check for a trap, 0, 0 means the space the player is on
+           // check for a trap
            else if (command.equals("checktrap")) {
                trapChecked = true;
                if (game.isTrap(0, 0)) {
@@ -174,7 +169,7 @@ public class EscapeRoom
 
                }
            }
-           // spring a trap, must check first
+           // must check first before spring trap
            else if (command.equals("springtrap")) {
                if (!trapChecked) {
                    System.out.println("Check for a trap first.");
@@ -184,18 +179,16 @@ public class EscapeRoom
                    trapChecked = false;
                }
            }
-
-           // prizes
+           // prize
            else if (command.equals("pickup") || command.equals("p")) {
                score += game.pickupPrize();
            }
-
-           // quit ends the loop
+           // quit ends loop
            else if (command.equals("q") || command.equals("quit")) {
                play = false;
            }
 
-           // replay shows score and steps, then resets
+           // replay shows score and steps and resets
            else if (command.equals("replay")) {
                System.out.println("steps=" + game.getSteps());
                score += game.replay();
@@ -203,13 +196,12 @@ public class EscapeRoom
                score = 0;
                trapChecked = false;
            }
-
            // invalid command
            else {
                System.out.println("Invalid command! Penalty: -1 point.");
                score--;
            }
-
+            //score
            System.out.println("Current score: " + score);
        }
    }
